@@ -2,7 +2,7 @@ name: Update Madoka Wiki News Feed
 
 on:
   schedule:
-    # 每天北京时间 10:00 (UTC 02:00) 自动检查一次原站 News 更新
+    # 每天北京时间 10:00 (UTC 02:00) 自动聚合多源新闻并检查更新
     - cron: "0 2 * * *"
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch, translate and build news_latest.js
+      - name: Aggregate multi-source news, curate with Gemini and build news_latest.js
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python fetch_and_build_news.py
@@ -41,9 +41,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain -- news_zh.md news_latest.js)" ]; then
-            git add news_zh.md news_latest.js
-            git commit -m "chore(news): auto-update news_zh.md and news_latest.js"
+          if [ -n "$(git status --porcelain -- news_zh.md news_latest.js seen_sources.json)" ]; then
+            git add news_zh.md news_latest.js seen_sources.json
+            git commit -m "chore(news): auto-update multi-source news feed"
             git pull --rebase origin "${GITHUB_REF_NAME:-main}"
             git push origin "HEAD:${GITHUB_REF_NAME:-main}"
             curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME:-main}/news_latest.js" || true
