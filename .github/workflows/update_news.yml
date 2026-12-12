@@ -1,0 +1,52 @@
+name: Update Madoka Wiki News Feed
+
+on:
+  schedule:
+    # 每天北京时间 10:00 (UTC 02:00) 自动检查一次原站 News 更新
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-madoka-news-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch, translate and build news_latest.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetch_and_build_news.py
+
+      - name: Commit, push and purge CDN if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- news_zh.md news_latest.js)" ]; then
+            git add news_zh.md news_latest.js
+            git commit -m "chore(news): auto-update news_zh.md and news_latest.js"
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+            git push origin "HEAD:${GITHUB_REF_NAME:-main}"
+            curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME:-main}/news_latest.js" || true
+          else
+            echo "No news changes detected; skipping commit."
+          fi
