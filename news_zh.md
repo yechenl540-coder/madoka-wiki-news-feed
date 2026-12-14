@@ -1,5 +1,8 @@
 > 置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。
 
+### 2026年12月14日
+- 主流动漫媒体 Comic Book Resources 报道 [[Puella Magi Madoka Magica|《魔法少女小圆》]]三部经典剧场版将于 2027年1月 登陆 [[Netflix]] 平台的全球上线计划，引发海外广泛关注（[来源](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBBOWlQYWlSRHFYOVFHWDFBbkxfTGMyemcxWkptQUFQRTdiTkVIYmhaalZFRXZIbERoTWpXdi1rRC01aUo1QjlTaDc0UnFvZkc4WU0tRG8yVk1JM3ZGVF9mWDM2M1M?oc=5)）。
+
 ### 2026年12月12日
 - 日经 Trendy 发布[[Puella Magi Madoka Magica|《魔法少女小圆》]]专题报道，深度剖析[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]的市场反响与品牌价值（[来源](https://news.google.com/rss/articles/CBMiXkFVX3lxTFBaNGgtQjBXVDF1TGQ0UlBSZVQtdDlaYzd0emlVdEZsRWlXXzlKck1TbDVNVTRSSXhETk9HTzViQklHaFpIeEdycjlFbFB5XzE4YXhLeU1WanJXc1k0NGc?oc=5)）。
 - 外媒报道[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]英语配音版正式定档于 2027年1月16日至19日 在美国进行大规模院线公映（[来源](https://news.google.com/rss/articles/CBMi4wFBVV95cUxPc2lTREo3SzhPaE9UNlNSZEoydE1ENU1mY3p1MUtnR3VEbVdvc2lIZFZubnp5cFBDR1A1QVRxZENBVGFfZUxqX2VYcEI0X0xqUUUtQlZDVDJCT3FSOEtRQjVIUFFBLXZTZEw3Wk5USzFONTltdGZHeEp5MXNNZVE5eWpWN25zZ3lwRHNmd0dVX1FubGJOd25HY2g4dWwxS29feFBtMUtCUG1lZGFmd2JHWFY1NU92YkxFNWN5YXczTjBVandvelBoNGpKMWRLaF9GNmQ1OWF3NTJoWU10cnhpUHR4TdIB6wFBVV95cUxQYjd0dUxXN2lIaVJ6VnJtSmNYLUVHTTNjblpQTjduMjN1ell5dW1PSm1DcndPNWpMVDZsb0h5ekVhTVA3S1NIb1kwa2JCOW9MUHp4MURBRkROYk0tS0ZKWExNR1ZUenpnTGc0SDBUV3lObnpaeENCM2J3RWg4TXQyT1NiUmljRGliZExid1F6SFFtSFFtemk4YjNYaFV1dEJfZlN2QjBZVEtrY3FfajlSbnQxTEEtT3JwNXVwWXU3Z08tS3JLUzNNaDNhMXFXVmlmYXN0SXZXb3VTNnAxNU1hMHhsZGpEWnl3bHZV?oc=5)）。

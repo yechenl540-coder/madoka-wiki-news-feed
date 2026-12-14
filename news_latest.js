@@ -1,7 +1,13 @@
 window.__MADOKA_REMOTE_NEWS__ = {
-  "updated_at": "2026-12-13 03:31 UTC",
+  "updated_at": "2026-12-14 03:24 UTC",
   "pinned": "置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。",
   "sections": [
+    {
+      "date": "2026年12月14日",
+      "items": [
+        "主流动漫媒体 Comic Book Resources 报道 [[Puella Magi Madoka Magica|《魔法少女小圆》]]三部经典剧场版将于 2027年1月 登陆 [[Netflix]] 平台的全球上线计划，引发海外广泛关注（[来源](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBBOWlQYWlSRHFYOVFHWDFBbkxfTGMyemcxWkptQUFQRTdiTkVIYmhaalZFRXZIbERoTWpXdi1rRC01aUo1QjlTaDc0UnFvZkc4WU0tRG8yVk1JM3ZGVF9mWDM2M1M?oc=5)）。"
+      ]
+    },
     {
       "date": "2026年12月12日",
       "items": [
