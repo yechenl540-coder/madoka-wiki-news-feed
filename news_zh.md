@@ -2,6 +2,7 @@
 
 ### 2026年12月14日
 - 主流动漫媒体 Comic Book Resources 报道 [[Puella Magi Madoka Magica|《魔法少女小圆》]]三部经典剧场版将于 2027年1月 登陆 [[Netflix]] 平台的全球上线计划，引发海外广泛关注（来源：Comic Book Resources）。
+- 官方正式宣布[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]将于 2027年1月16日 在英国和爱尔兰正式上映（来源：Anime News Network）。
 
 ### 2026年12月12日
 - 日经 Trendy 发布[[Puella Magi Madoka Magica|《魔法少女小圆》]]专题报道，深度剖析[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]的市场反响与品牌价值（来源：日经 Trendy）。
