@@ -702,6 +702,8 @@ def _normalize_zh_summary(text: str) -> str:
         ("[[Momoe Nagisa|", "[[Nagisa Momoe|"),
     ):
         s = s.replace(wrong, right)
+    # 清理模型偶发自行生成的 news.google.com 跳转链接，保留显示文本
+    s = re.sub(r"\[([^\]]+)\]\(https?://news\.google\.com/[^)\s]+\)", r"\1", s, flags=re.IGNORECASE)
     # 清理模型偶发残留的末尾引用编号如 [12]
     s = re.sub(r"\s*\[\d+\]\s*([。！？]?)$", r"\1", s)
     return s.strip()
@@ -825,10 +827,26 @@ def curate_candidates_with_gemini(
             if dt_obj is None or dt_obj > today_utc:
                 continue
 
-            # 由程序确定性拼接真实外链 [来源](url)，100% 杜绝模型幻觉或链接截断
-            if src_cand is not None and src_cand.url and "](" not in summary:
+            # 由程序确定性拼接来源标注：
+            # - Google News 加密跳转链接（news.google.com/rss/articles/...）在国内无代理无法打开，改用纯文本媒体名标注；
+            # - 仅对官网、YouTube、X/Twitter、ANN、Wiki 等真实直链保留可点击的 [来源](url)。
+            if src_cand is not None and "](" not in summary:
+                is_google_redirect = (
+                    src_cand.source.startswith("GoogleNews")
+                    or "news.google.com" in (src_cand.url or "").lower()
+                )
                 summary = summary.rstrip("。；; ")
-                summary = f"{summary}（[来源]({src_cand.url})）。"
+                if is_google_redirect or not src_cand.url:
+                    pub_label = (src_cand.publisher or "").strip()
+                    if pub_label and not pub_label.startswith("GoogleNews"):
+                        if f"来源：{pub_label}" not in summary:
+                            summary = f"{summary}（来源：{pub_label}）。"
+                        else:
+                            summary = f"{summary}。"
+                    else:
+                        summary = f"{summary}。"
+                else:
+                    summary = f"{summary}（[来源]({src_cand.url})）。"
             elif not summary.endswith(("。", "！", "？")):
                 summary = f"{summary}。"
 
