@@ -1,7 +1,13 @@
 window.__MADOKA_REMOTE_NEWS__ = {
-  "updated_at": "2026-12-16 02:30 UTC",
+  "updated_at": "2026-12-19 02:29 UTC",
   "pinned": "置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。",
   "sections": [
+    {
+      "date": "2026年12月18日",
+      "items": [
+        "[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]官方公布了使用全新画面剪辑的最新电影宣传影像，引发影迷广泛关注（来源：山陽新聞）。"
+      ]
+    },
     {
       "date": "2026年12月14日",
       "items": [
