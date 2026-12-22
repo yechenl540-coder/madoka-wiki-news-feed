@@ -41,7 +41,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlencode, urljoin, urlparse
 from urllib.request import getproxies
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -163,9 +163,13 @@ class HttpFetcher:
         method: str,
         url: str,
         *,
-        data: dict[str, Any] | None = None,
+        data: dict[str, Any] | str | bytes | None = None,
+        extra_headers: dict[str, str] | None = None,
     ) -> bytes:
         last_exc: Exception | None = None
+        req_headers = dict(self.base_headers)
+        if extra_headers:
+            req_headers.update(extra_headers)
         for attempt in range(1, self.max_retries + 1):
             try:
                 try:
@@ -177,7 +181,7 @@ class HttpFetcher:
                             method,
                             url,
                             data=data,
-                            headers=self.base_headers,
+                            headers=req_headers,
                             timeout=self.timeout,
                         )
                         if resp.status_code in {429, 500, 502, 503, 504} and attempt < self.max_retries:
@@ -189,7 +193,7 @@ class HttpFetcher:
                     import requests
 
                     headers = {
-                        **self.base_headers,
+                        **req_headers,
                         "User-Agent": (
                             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -486,6 +490,99 @@ def fetch_source_wiki_news(fetcher: HttpFetcher) -> list[NewsCandidate]:
     return results
 
 
+def resolve_google_news_url(fetcher: HttpFetcher, url: str) -> str | None:
+    """尝试将 Google News RSS 跳转链解析为原始媒体直链；非跳转链原样返回，失败返回 None。"""
+    u = (url or "").strip()
+    if not u:
+        return None
+    parsed = urlparse(u)
+    host = (parsed.netloc or "").lower()
+    if "news.google.com" not in host or "/articles/" not in parsed.path:
+        return u
+
+    art_id = parsed.path.split("/articles/", 1)[-1].strip("/")
+    if not art_id:
+        return None
+
+    try:
+        article_html = fetcher.get_text(f"https://news.google.com/articles/{art_id}")
+        sig_m = re.search(r'data-n-a-sg="([^"]+)"', article_html)
+        ts_m = re.search(r'data-n-a-ts="([^"]+)"', article_html)
+        if not (sig_m and ts_m):
+            return None
+
+        payload_inner = json.dumps(
+            [
+                "garturlreq",
+                [
+                    ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                    "X",
+                    "X",
+                    1,
+                    [1, 1, 1],
+                    1,
+                    1,
+                    None,
+                    0,
+                    0,
+                    None,
+                    0,
+                ],
+                art_id,
+                int(ts_m.group(1)),
+                sig_m.group(1),
+            ]
+        )
+        req_body = urlencode({"f.req": json.dumps([[["Fbv4je", payload_inner, None, "generic"]]])})
+        raw_resp = fetcher.request_bytes(
+            "POST",
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=req_body,
+            extra_headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+        ).decode("utf-8", errors="replace")
+
+        cleaned = re.sub(r"^\)\]\}'\s*", "", raw_resp.strip())
+        for line in cleaned.splitlines():
+            s = line.strip()
+            if not s.startswith("["):
+                continue
+            try:
+                outer = json.loads(s)
+            except Exception:
+                continue
+            if not isinstance(outer, list):
+                continue
+            for entry in outer:
+                if (
+                    isinstance(entry, list)
+                    and len(entry) >= 3
+                    and entry[0] == "wrb.fr"
+                    and entry[1] == "Fbv4je"
+                    and isinstance(entry[2], str)
+                ):
+                    try:
+                        inner = json.loads(entry[2])
+                    except Exception:
+                        continue
+                    if (
+                        isinstance(inner, list)
+                        and len(inner) >= 2
+                        and isinstance(inner[1], str)
+                    ):
+                        resolved = inner[1].strip()
+                        r_parsed = urlparse(resolved)
+                        if (
+                            r_parsed.scheme in {"http", "https"}
+                            and r_parsed.netloc
+                            and "news.google.com" not in r_parsed.netloc.lower()
+                        ):
+                            return resolved
+        return None
+    except Exception as exc:
+        logger.warning("解析 Google News 跳转链失败 (%s): %s", art_id[:20], exc)
+        return None
+
+
 # ==================== 状态去重与规则初筛 ====================
 
 def load_seen_sources(path: Path = SEEN_SOURCES_FILE) -> dict[str, dict[str, str]]:
@@ -633,7 +730,7 @@ EDITORIAL_SYSTEM_PROMPT = """你是《魔法少女小圆中文 Wiki》的资深�
 【关键格式与日期铁律】
 1. **必须使用 100% 标准简体中文**：严禁残留任何繁体字（如必须写“魔法少女小圆”“剧场版”“魔女之夜的回天”“主办”“开启”“横滨”“迷宫茶会”，严禁出现“圓/劇場/迴天/主辦/開/廳”等繁体字）！
 2. **`date` 必须填写该新闻的【报道发布日期】**（即候选条目的 `date` 字段，绝不可填写未来的活动举办日或未来的上映日！例如 2026-12-11 宣布“将于 2027年1月9日 举办北美首映”，`date` 必须填 `"2026-12-11"`，正文写“宣布将于 2027年1月9日……”）。
-3. **同一事件多源合并 + `source_id` 引用**：同一事件被多家媒体报道时合并为 **1 条**快讯；在 `source_id` 字段填入最权威的一条候选编号（整数，如官网、Anime News Network、4Gamers、Crunchyroll、AUTOMATON 等），**不要**在 `summary_md` 正文里手写 URL 或 `[13]` 编号（程序会自动根据 `source_id` 在句末附上 `[来源](url)`）。
+3. **同一事件多源合并 + `source_id` 引用**：同一事件被多家媒体报道时合并为 **1 条**快讯；在 `source_id` 字段填入最权威的一条候选编号（整数，如官网、Anime News Network、4Gamers、Crunchyroll、AUTOMATON 等），**不要**在 `summary_md` 正文里手写 URL 或 `[13]` 编号（程序会自动根据 `source_id` 在句末附上 `[来源 ↗](url)`）。
 4. 提及核心作品、人物或主创时，使用离线百科兼容的 `[[英文词条名|简体中文显示名]]` 双链（竖线左侧必须保持英文原名）：
    - `[[Puella Magi Madoka Magica|《魔法少女小圆》]]`
    - `[[Puella Magi Madoka Magica the Movie Part 1_ Beginnings|《起始的物语》]]`
@@ -713,6 +810,7 @@ def curate_candidates_with_gemini(
     candidates: list[NewsCandidate],
     existing_recent: list[str],
     primary_model: str = DEFAULT_MODEL,
+    fetcher: HttpFetcher | None = None,
 ) -> list[tuple[tuple[int, int, int], str]] | None:
     """调用 Gemini 对未处理候选集做编审过滤与多源合并。
     返回:
@@ -828,25 +926,29 @@ def curate_candidates_with_gemini(
                 continue
 
             # 由程序确定性拼接来源标注：
-            # - Google News 加密跳转链接（news.google.com/rss/articles/...）在国内无代理无法打开，改用纯文本媒体名标注；
-            # - 仅对官网、YouTube、X/Twitter、ANN、Wiki 等真实直链保留可点击的 [来源](url)。
+            # - 尝试将 Google News 跳转链解析为原始媒体直链；解析失败则回退保留原链；
+            # - 统一在句末输出为 [来源 ↗](url)，与离线版 .news-src-link 圆角徽章保持一致。
             if src_cand is not None and "](" not in summary:
+                summary = re.sub(r"[（(]\s*来源[：:][^）)]*[）)]\s*$", "", summary).rstrip("；; ")
+                if not summary.endswith(("。", "！", "？")):
+                    summary = f"{summary}。"
+
+                raw_url = (src_cand.url or "").strip()
+                final_url = raw_url
                 is_google_redirect = (
                     src_cand.source.startswith("GoogleNews")
-                    or "news.google.com" in (src_cand.url or "").lower()
+                    or "news.google.com" in raw_url.lower()
                 )
-                summary = summary.rstrip("。；; ")
-                if is_google_redirect or not src_cand.url:
-                    pub_label = (src_cand.publisher or "").strip()
-                    if pub_label and not pub_label.startswith("GoogleNews"):
-                        if f"来源：{pub_label}" not in summary:
-                            summary = f"{summary}（来源：{pub_label}）。"
-                        else:
-                            summary = f"{summary}。"
+                if raw_url and is_google_redirect and fetcher is not None:
+                    resolved = resolve_google_news_url(fetcher, raw_url)
+                    if resolved:
+                        logger.info("已解析直链 (%s) -> %s", src_cand.publisher, resolved)
+                        final_url = resolved
                     else:
-                        summary = f"{summary}。"
-                else:
-                    summary = f"{summary}（[来源]({src_cand.url})）。"
+                        logger.warning("直链解析未命中，回退保留原链 (%s)", src_cand.publisher)
+
+                if final_url:
+                    summary = f"{summary}[来源 ↗]({final_url})"
             elif not summary.endswith(("。", "！", "？")):
                 summary = f"{summary}。"
 
@@ -1019,6 +1121,7 @@ def main(argv: list[str] | None = None) -> int:
             unseen_candidates,
             existing_recent,
             primary_model=args.model,
+            fetcher=fetcher,
         )
 
         if args.dry_run:
