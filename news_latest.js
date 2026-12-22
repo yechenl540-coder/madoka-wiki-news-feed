@@ -1,7 +1,13 @@
 window.__MADOKA_REMOTE_NEWS__ = {
-  "updated_at": "2026-12-21 02:43 UTC",
+  "updated_at": "2026-12-22 02:38 UTC",
   "pinned": "置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。",
   "sections": [
+    {
+      "date": "2026年12月21日",
+      "items": [
+        "[[Puella Magi Madoka Magica the Movie -Rebellion-|《魔法少女小圆新编：叛逆的物语》]]宣布将于 2027年1月2日、3日及6日 在美国各大影院进行重映，为即将到来的续作造势（来源：Anime News Network）。"
+      ]
+    },
     {
       "date": "2026年12月20日",
       "items": [
