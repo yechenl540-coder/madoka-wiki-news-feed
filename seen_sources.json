@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22 02:38 UTC",
-  "count": 104,
+  "updated_at": "2026-12-23 02:36 UTC",
+  "count": 106,
   "items": {
     "00befa644159d4b2": {
       "date": "2026-10-14",
@@ -79,6 +79,12 @@
       "source": "GoogleNews-JA",
       "title": "魔法少女まどか☆マギカ＞13年ぶり新作「ワルプルギスの廻天」 公開50日で動員151万人突破 興収25.3億円 興収、動員ともに前作超えのヒット（MANTANWEB）",
       "seen_at": "2026-12-12 13:29 UTC"
+    },
+    "266cdccfabcc56fb": {
+      "date": "2026-12-22",
+      "source": "GoogleNews-ZH",
+      "title": "《宅一番》《動漫主場》快閃店華山登場！JOJO、魔法少女小圓、鋼之鍊金術師新品齊發，600款周邊、七大IP打卡點一次看",
+      "seen_at": "2026-12-23 02:36 UTC"
     },
     "2784abe459c72110": {
       "date": "2026-12-07",
@@ -595,6 +601,12 @@
       "source": "GoogleNews-EN",
       "title": "Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising- US Premiere Happening January 9",
       "seen_at": "2026-12-12 13:29 UTC"
+    },
+    "eae09dbb7fddbbb7": {
+      "date": "2026-12-23",
+      "source": "GoogleNews-EN",
+      "title": "Sugoi Co to bring new Madoka Magica film to cinemas across Australia & New Zealand",
+      "seen_at": "2026-12-23 02:36 UTC"
     },
     "eb6d73374bf62f06": {
       "date": "2026-12-17",
