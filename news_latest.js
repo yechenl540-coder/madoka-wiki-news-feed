@@ -1,5 +1,5 @@
 window.__MADOKA_REMOTE_NEWS__ = {
-  "updated_at": "2026-12-23 02:36 UTC",
+  "updated_at": "2026-12-24 02:37 UTC",
   "pinned": "置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。",
   "sections": [
     {
@@ -17,7 +17,8 @@ window.__MADOKA_REMOTE_NEWS__ = {
     {
       "date": "2026年12月20日",
       "items": [
-        "曾献唱[[Puella Magi Madoka Magica|《魔法少女小圆》]]等经典作品的[[Kalafina|Kalafina]]乐队成员 KEIKO 宣布将于 2027年3月27日 在台北举办个人演唱会，并分享了其首次造访台南品尝在地美食的难忘体验。[来源 ↗](https://www.bella.tw/articles/music/61762/kalafina-keiko-taipei-concert-2027-hana-space)"
+        "曾献唱[[Puella Magi Madoka Magica|《魔法少女小圆》]]等经典作品的[[Kalafina|Kalafina]]乐队成员 KEIKO 宣布将于 2027年3月27日 在台北举办个人演唱会，并分享了其首次造访台南品尝在地美食的难忘体验。[来源 ↗](https://www.bella.tw/articles/music/61762/kalafina-keiko-taipei-concert-2027-hana-space)",
+        "[[Puella Magi Madoka Magica the Movie -Rebellion-|《魔法少女小圆新编：叛逆的物语》]]重映期间将特别先行公开[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]约5分钟的开场正片影像。[来源 ↗](https://www.sanyonews.jp/article/1956208?rct=movie_animation&kw=NIB)"
       ]
     },
     {
