@@ -1,5 +1,8 @@
 > 置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。
 
+### 2026年12月25日
+- 由[[Hanokage|哈ノ影]]执笔的[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|《魔女之夜的回天》漫画版]]单行本第2卷已于 2026年12月23日 正式发售。[来源 ↗](https://eeo.today/media/2026/12/25/420747/)
+
 ### 2026年12月23日
 - 发行商 Sugoi Co 宣布将把[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]引进澳大利亚和新西兰影院上映。[来源 ↗](https://www.filmink.com.au/public-notice/sugoi-co-to-bring-new-madoka-magica-film-to-cinemas-across-australia-new-zealand/)
 
