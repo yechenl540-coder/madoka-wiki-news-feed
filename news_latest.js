@@ -1,7 +1,13 @@
 window.__MADOKA_REMOTE_NEWS__ = {
-  "updated_at": "2026-12-30 02:37 UTC",
+  "updated_at": "2026-12-31 02:37 UTC",
   "pinned": "置顶：[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《剧场版 魔法少女小圆〈魔女之夜的回天〉》]]已于日本、中国台湾、中国香港及海外多地陆续上映，[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising- Manga|官方漫画版]]第 1 卷同步发售中。",
   "sections": [
+    {
+      "date": "2026年12月30日",
+      "items": [
+        "[[Puella Magi Madoka Magica the Movie -Walpurgisnacht_ Rising-|《魔女之夜的回天》]]英国及爱尔兰地区影院上映的官方门票已正式开售，影片定于 2027年1月16日 起正式公映。[来源 ↗](https://www.animenewsnetwork.com/news/2026-12-30/tickets-available-for-uk-screenings-of-puella-magi-madoka-magica-walpurgisnacht-rising-from-january-/.245336)"
+      ]
+    },
     {
       "date": "2026年12月28日",
       "items": [
